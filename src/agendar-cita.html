@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agendar Cita - Clínica Dental Sonrisa Perfecta</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <!-- Flatpickr -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/styles.css">
+    <style>
+        .appointment-form {
+            max-width: 800px;
+            margin: 120px auto 40px;
+            padding: 2rem;
+            background-color: var(--white);
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .form-steps {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 2rem;
+            position: relative;
+        }
+
+        .form-steps::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background-color: #ddd;
+            z-index: 1;
+        }
+
+        .step {
+            position: relative;
+            z-index: 2;
+            background-color: var(--white);
+            padding: 0 1rem;
+            text-align: center;
+        }
+
+        .step.active {
+            color: var(--primary-color);
+        }
+
+        .step-content {
+            display: none;
+        }
+
+        .step-content.active {
+            display: block;
+        }
+
+        .time-slots {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+            gap: 1rem;
+            margin: 1rem 0;
+        }
+
+        .time-slot {
+            padding: 0.5rem;
+            text-align: center;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .time-slot:hover,
+        .time-slot.selected {
+            background-color: var(--primary-color);
+            color: var(--white);
+            border-color: var(--primary-color);
+        }
+
+        .bank-options {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            gap: 1rem;
+            margin: 1rem 0;
+        }
+
+        .bank-option {
+            padding: 1rem;
+            text-align: center;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .bank-option:hover,
+        .bank-option.selected {
+            background-color: var(--primary-color);
+            color: var(--white);
+            border-color: var(--primary-color);
+        }
+
+        .navigation-buttons {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 2rem;
+        }
+
+        .btn {
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary {
+            background-color: var(--primary-color);
+            color: var(--white);
+        }
+
+        .btn-secondary {
+            background-color: #ddd;
+            color: var(--text-color);
+        }
+
+        .btn:hover {
+            opacity: 0.9;
+            transform: translateY(-1px);
+        }
+
+        .confirmation-message {
+            text-align: center;
+            margin: 2rem 0;
+            display: none;
+        }
+
+        .confirmation-message.active {
+            display: block;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navegación -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <i class="fas fa-tooth"></i>
+                <h1>Sonrisa Perfecta</h1>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html"><i class="fas fa-home"></i>Inicio</a></li>
+                <li><a href="index.html#servicios"><i class="fas fa-list"></i>Servicios</a></li>
+                <li><a href="agendar-cita.html" class="active"><i class="fas fa-calendar-plus"></i>Agendar Cita</a></li>
+                <li><a href="historial-citas.html"><i class="fas fa-history"></i>Historial</a></li>
+                <li><a href="index.html#contacto"><i class="fas fa-envelope"></i>Contacto</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Formulario de Cita -->
+    <div class="container">
+        <form class="appointment-form" id="appointmentForm">
+            <div class="form-steps">
+                <div class="step active" data-step="1">
+                    <i class="fas fa-calendar"></i>
+                    <p>Fecha y Hora</p>
+                </div>
+                <div class="step" data-step="2">
+                    <i class="fas fa-user"></i>
+                    <p>Datos Personales</p>
+                </div>
+                <div class="step" data-step="3">
+                    <i class="fas fa-credit-card"></i>
+                    <p>Pago</p>
+                </div>
+            </div>
+
+            <!-- Paso 1: Fecha y Hora -->
+            <div class="step-content active" data-step="1">
+                <h2>Selecciona Fecha y Hora</h2>
+                <div class="form-group">
+                    <label for="fecha">Fecha</label>
+                    <input type="text" id="fecha" name="fecha" required>
+                </div>
+                <div class="form-group">
+                    <label>Horarios Disponibles</label>
+                    <div class="time-slots">
+                        <div class="time-slot" data-time="08:00">8:00 AM</div>
+                        <div class="time-slot" data-time="09:00">9:00 AM</div>
+                        <div class="time-slot" data-time="10:00">10:00 AM</div>
+                        <div class="time-slot" data-time="11:00">11:00 AM</div>
+                        <div class="time-slot" data-time="14:00">2:00 PM</div>
+                        <div class="time-slot" data-time="15:00">3:00 PM</div>
+                        <div class="time-slot" data-time="16:00">4:00 PM</div>
+                        <div class="time-slot" data-time="17:00">5:00 PM</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Paso 2: Datos Personales -->
+            <div class="step-content" data-step="2">
+                <h2>Datos Personales</h2>
+                <div class="form-group">
+                    <label for="nombreCompleto">Nombre Completo</label>
+                    <input type="text" id="nombreCompleto" name="nombreCompleto" required>
+                </div>
+                <div class="form-group">
+                    <label for="cedula">Cédula</label>
+                    <input type="text" id="cedula" name="cedula" required>
+                </div>
+                <div class="form-group">
+                    <label for="telefonoContacto">Teléfono</label>
+                    <input type="tel" id="telefonoContacto" name="telefonoContacto" required>
+                </div>
+                <div class="form-group">
+                    <label for="emailContacto">Email</label>
+                    <input type="email" id="emailContacto" name="emailContacto" required>
+                </div>
+                <div class="form-group">
+                    <label for="motivoConsulta">Motivo de la Consulta</label>
+                    <textarea id="motivoConsulta" name="motivoConsulta" required></textarea>
+                </div>
+            </div>
+
+            <!-- Paso 3: Pago -->
+            <div class="step-content" data-step="3">
+                <h2>Información de Pago</h2>
+                <div class="form-group">
+                    <p class="monto">Monto a pagar: $50</p>
+                </div>
+                <div class="form-group">
+                    <label>Selecciona el Banco</label>
+                    <div class="bank-options">
+                        <div class="bank-option" data-bank="banesco">Banesco</div>
+                        <div class="bank-option" data-bank="mercantil">Mercantil</div>
+                        <div class="bank-option" data-bank="venezuela">Venezuela</div>
+                        <div class="bank-option" data-bank="bod">BOD</div>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="telefonoPago">Teléfono para Pago Móvil</label>
+                    <input type="tel" id="telefonoPago" name="telefonoPago" required>
+                </div>
+                <div class="form-group">
+                    <label for="referenciaPago">Referencia de Pago</label>
+                    <input type="text" id="referenciaPago" name="referenciaPago" required>
+                </div>
+            </div>
+
+            <div class="navigation-buttons">
+                <button type="button" class="btn btn-secondary prev-step" style="display: none;">Anterior</button>
+                <button type="button" class="btn btn-primary next-step">Siguiente</button>
+                <button type="submit" class="btn btn-primary submit-appointment" style="display: none;">Confirmar Cita</button>
+            </div>
+        </form>
+
+        <div class="confirmation-message">
+            <div class="confirmation-content">
+                <div class="success-icon">
+                    <i class="fas fa-check-circle"></i>
+                </div>
+                <h2>¡Cita Agendada con Éxito!</h2>
+                <div class="confirmation-details">
+                    <div class="code-display">
+                        <p>Tu código de cita es:</p>
+                        <div class="code-box">
+                            <span id="codigoCita"></span>
+                            <button class="copy-btn" onclick="copyCodigo()">
+                                <i class="fas fa-copy"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <p class="confirmation-email">Te hemos enviado un correo con los detalles de tu cita.</p>
+                    <div class="confirmation-actions">
+                        <a href="historial-citas.html" class="btn btn-primary">
+                            <i class="fas fa-history"></i> Ver Mis Citas
+                        </a>
+                        <a href="index.html" class="btn btn-secondary">
+                            <i class="fas fa-home"></i> Volver al Inicio
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <style>
+            .confirmation-message {
+                display: none;
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                background-color: rgba(255, 255, 255, 0.95);
+                z-index: 1000;
+                overflow-y: auto;
+            }
+
+            .confirmation-message.active {
+                display: flex;
+                justify-content: center;
+                align-items: center;
+            }
+
+            .confirmation-content {
+                background-color: var(--white);
+                padding: 3rem;
+                border-radius: 20px;
+                box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+                text-align: center;
+                max-width: 500px;
+                width: 90%;
+                animation: slideIn 0.5s ease-out;
+            }
+
+            @keyframes slideIn {
+                from {
+                    transform: translateY(-20px);
+                    opacity: 0;
+                }
+                to {
+                    transform: translateY(0);
+                    opacity: 1;
+                }
+            }
+
+            .success-icon {
+                font-size: 5rem;
+                color: #4CAF50;
+                margin-bottom: 1.5rem;
+                animation: scaleIn 0.5s ease-out;
+            }
+
+            @keyframes scaleIn {
+                from {
+                    transform: scale(0);
+                }
+                to {
+                    transform: scale(1);
+                }
+            }
+
+            .confirmation-message h2 {
+                color: var(--primary-color);
+                margin-bottom: 2rem;
+                font-size: 2rem;
+            }
+
+            .confirmation-details {
+                margin-top: 2rem;
+            }
+
+            .code-display {
+                margin: 2rem 0;
+            }
+
+            .code-display p {
+                color: #666;
+                margin-bottom: 1rem;
+            }
+
+            .code-box {
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                gap: 1rem;
+                background-color: #f8f9fa;
+                padding: 1rem;
+                border-radius: 10px;
+                margin: 0 auto;
+                max-width: 300px;
+            }
+
+            #codigoCita {
+                font-size: 1.5rem;
+                font-weight: 700;
+                color: var(--primary-color);
+                letter-spacing: 2px;
+            }
+
+            .copy-btn {
+                background: none;
+                border: none;
+                color: #666;
+                cursor: pointer;
+                padding: 0.5rem;
+                font-size: 1.2rem;
+                transition: all 0.3s ease;
+            }
+
+            .copy-btn:hover {
+                color: var(--primary-color);
+                transform: scale(1.1);
+            }
+
+            .confirmation-email {
+                color: #666;
+                margin: 2rem 0;
+            }
+
+            .confirmation-actions {
+                display: flex;
+                gap: 1rem;
+                justify-content: center;
+                margin-top: 2rem;
+            }
+
+            .btn {
+                display: inline-flex;
+                align-items: center;
+                gap: 0.5rem;
+                padding: 0.75rem 1.5rem;
+                border-radius: 8px;
+                font-weight: 600;
+                transition: all 0.3s ease;
+            }
+
+            .btn-secondary {
+                background-color: #f8f9fa;
+                color: #666;
+            }
+
+            .btn-secondary:hover {
+                background-color: #e9ecef;
+                color: #333;
+            }
+
+            @media (max-width: 480px) {
+                .confirmation-content {
+                    padding: 2rem;
+                }
+
+                .confirmation-actions {
+                    flex-direction: column;
+                }
+
+                .btn {
+                    width: 100%;
+                    justify-content: center;
+                }
+            }
+        </style>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <h2>Sonrisa Perfecta</h2>
+                    <p>Tu sonrisa es nuestra prioridad</p>
+                </div>
+                <div class="footer-links">
+                    <h3>Enlaces Rápidos</h3>
+                    <ul>
+                        <li><a href="index.html">Inicio</a></li>
+                        <li><a href="index.html#servicios">Servicios</a></li>
+                        <li><a href="agendar-cita.html">Agendar Cita</a></li>
+                        <li><a href="index.html#contacto">Contacto</a></li>
+                    </ul>
+                </div>
+                <div class="footer-social">
+                    <h3>Síguenos</h3>
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                    </div>
+                </div>
+                <div class="footer-hours">
+                    <h3>Horario de Atención</h3>
+                    <p>Lunes a Viernes: 8am-6pm</p>
+                    <p>Sábados: 9am-1pm</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Clínica Dental Sonrisa Perfecta. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+    <script src="js/citas.js"></script>
+</body>
+</html>

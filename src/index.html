@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <!-- Configuración básica del documento -->
+    <meta charset="UTF-8"> <!-- Permite caracteres especiales y acentos -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- Hace que la página sea responsive -->
+    <title>Clínica Dental Sonrisa Perfecta</title>
+
+    <!-- Fuentes de Google: Montserrat para títulos y Open Sans para texto -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome: Biblioteca de iconos -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <!-- Nuestros archivos CSS personalizados -->
+    <link rel="stylesheet" href="css/styles.css"> <!-- Estilos generales -->
+    <link rel="stylesheet" href="css/parallax.css"> <!-- Efectos de parallax -->
+</head>
+<body>
+    <!-- Barra de Navegación -->
+    <!-- La clase navbar está fija en la parte superior y contiene el logo y menú -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <i class="fas fa-tooth"></i> <!-- Icono de diente -->
+                <h1>Sonrisa Perfecta</h1>
+            </div>
+            <!-- Menú de navegación -->
+            <ul class="nav-menu">
+                <li><a href="index.html" class="active"><i class="fas fa-home"></i>Inicio</a></li>
+                <li><a href="#servicios"><i class="fas fa-list"></i>Servicios</a></li>
+                <li><a href="agendar-cita.html"><i class="fas fa-calendar-plus"></i>Agendar Cita</a></li>
+                <li><a href="historial-citas.html"><i class="fas fa-history"></i>Historial</a></li>
+                <li><a href="#contacto"><i class="fas fa-envelope"></i>Contacto</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Botón de WhatsApp Flotante -->
+    <!-- Este botón está fijo en la esquina inferior derecha para contacto rápido -->
+    <a href="https://wa.me/584125551234" class="whatsapp-btn" target="_blank">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <!-- Sección Principal (Hero) con Efecto Parallax -->
+    <!-- Esta sección tiene una imagen de fondo con efecto parallax y texto centrado -->
+    <header class="header-parallax">
+        <div class="header-content">
+            <h1>Tu sonrisa es nuestra prioridad</h1>
+            <p>Cuidado dental avanzado con tecnología de punta</p>
+            <a href="agendar-cita.html" class="cta-button">Agendar cita ahora</a>
+        </div>
+    </header>
+
+    <!-- Sección de Información del Negocio -->
+    <!-- Muestra información importante como horarios, ubicación y contacto -->
+    <section class="info-section">
+        <div class="container">
+            <div class="info-cards">
+                <!-- Tarjeta de Horarios -->
+                <div class="info-card">
+                    <i class="fas fa-clock"></i>
+                    <h3>Horarios</h3>
+                    <p>Lunes a Viernes: 8am-6pm</p>
+                    <p>Sábados: 9am-1pm</p>
+                </div>
+                <!-- Tarjeta de Ubicación -->
+                <div class="info-card">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <h3>Ubicación</h3>
+                    <p>Av. Principal, Caracas</p>
+                </div>
+                <!-- Tarjeta de Teléfono -->
+                <div class="info-card">
+                    <i class="fas fa-phone"></i>
+                    <h3>Teléfono</h3>
+                    <p>+58 412-5551234</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección de Servicios -->
+    <!-- Muestra los servicios principales en un diseño de tarjetas -->
+    <section id="servicios" class="services-section">
+        <div class="container">
+            <h2>Nuestros Servicios</h2>
+            <div class="services-carousel">
+                <!-- Servicio: Ortodoncia -->
+                <div class="service-card">
+                    <i class="fas fa-teeth"></i>
+                    <h3>Ortodoncia</h3>
+                    <p>Alineación dental perfecta con las técnicas más modernas</p>
+                </div>
+                <!-- Servicio: Blanqueamiento -->
+                <div class="service-card">
+                    <i class="fas fa-tooth"></i>
+                    <h3>Blanqueamiento</h3>
+                    <p>Recupera el brillo natural de tu sonrisa</p>
+                </div>
+                <!-- Servicio: Implantes -->
+                <div class="service-card">
+                    <i class="fas fa-teeth-open"></i>
+                    <h3>Implantes</h3>
+                    <p>Soluciones permanentes con tecnología avanzada</p>
+                </div>
+                <!-- Servicio: Emergencias -->
+                <div class="service-card">
+                    <i class="fas fa-first-aid"></i>
+                    <h3>Emergencias</h3>
+                    <p>Atención inmediata cuando más lo necesitas</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección de Contacto -->
+    <!-- Formulario de contacto y mapa de ubicación -->
+    <section id="contacto" class="contact-section">
+        <div class="container">
+            <h2>Contáctanos</h2>
+            <div class="contact-container">
+                <!-- Formulario de Contacto -->
+                <div class="contact-form">
+                    <form id="contactForm">
+                        <!-- Campo: Nombre -->
+                        <div class="form-group">
+                            <label for="nombre">Nombre</label>
+                            <input type="text" id="nombre" name="nombre" required>
+                        </div>
+                        <!-- Campo: Email -->
+                        <div class="form-group">
+                            <label for="email">Email</label>
+                            <input type="email" id="email" name="email" required>
+                        </div>
+                        <!-- Campo: Teléfono -->
+                        <div class="form-group">
+                            <label for="telefono">Teléfono</label>
+                            <input type="tel" id="telefono" name="telefono" required>
+                        </div>
+                        <!-- Campo: Mensaje -->
+                        <div class="form-group">
+                            <label for="mensaje">Mensaje</label>
+                            <textarea id="mensaje" name="mensaje" required></textarea>
+                        </div>
+                        <button type="submit" class="submit-btn">Enviar mensaje</button>
+                    </form>
+                </div>
+                <!-- Mapa de Google -->
+                <div class="contact-map">
+                    <iframe 
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3923.2832493836144!2d-66.8559328!3d10.4969755!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMTDCsDI5JzQ5LjEiTiA2NsKwNTEnMjEuNCJX!5e0!3m2!1ses!2sve!4v1620000000000!5m2!1ses!2sve" 
+                        width="100%" 
+                        height="450" 
+                        style="border:0;" 
+                        allowfullscreen="" 
+                        loading="lazy">
+                    </iframe>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pie de Página -->
+    <!-- Contiene información adicional, enlaces y redes sociales -->
+    <footer class="footer">
+        <div class="container">
+            <!-- Contenido Principal del Footer -->
+            <div class="footer-content">
+                <!-- Logo y Eslogan -->
+                <div class="footer-logo">
+                    <h2>Sonrisa Perfecta</h2>
+                    <p>Tu sonrisa es nuestra prioridad</p>
+                </div>
+                <!-- Enlaces Rápidos -->
+                <div class="footer-links">
+                    <h3>Enlaces Rápidos</h3>
+                    <ul>
+                        <li><a href="index.html">Inicio</a></li>
+                        <li><a href="#servicios">Servicios</a></li>
+                        <li><a href="agendar-cita.html">Agendar Cita</a></li>
+                        <li><a href="#contacto">Contacto</a></li>
+                    </ul>
+                </div>
+                <!-- Redes Sociales -->
+                <div class="footer-social">
+                    <h3>Síguenos</h3>
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                    </div>
+                </div>
+                <!-- Horarios -->
+                <div class="footer-hours">
+                    <h3>Horario de Atención</h3>
+                    <p>Lunes a Viernes: 8am-6pm</p>
+                    <p>Sábados: 9am-1pm</p>
+                </div>
+            </div>
+            <!-- Copyright -->
+            <div class="footer-bottom">
+                <p>&copy; 2024 Clínica Dental Sonrisa Perfecta. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="js/main.js"></script>
+</body>
+</html>
