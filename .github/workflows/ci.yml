@@ -16,6 +16,5 @@ jobs:
   ci:
     name: CI (HTML/CSS/JS)
     uses: Will855/.github/.github/workflows/ci-static.yml@v1
-    timeout-minutes: 5
     with:
       path: "."
